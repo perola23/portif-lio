@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <ul> <!-- unsorted list (lista não ordenada) -->    
+            <li><a href="#home">Home</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#projetos">Projetos</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+    </nav>
+    
+    <main class="home">
+        <!-- estilo temporário, só pra minha cara não assustar vocês. -->
+        <style>.hero img{ height: 200px; width: auto;}</style>
+        <section class="hero">
+            <img src="https://static.wixstatic.com/media/1fb24c_d89056a2749a4481ae79caf737b21982~mv2.png/v1/fit/w_500,h_500,q_90/file.png" alt="" class="profile-img">
+            <h1>pérola ferreira</h1>
+            <p>sou uma pessoa incrível, de personalidade forte, que se destaca pela determinação, autenticidade e coragem. Minha presença inspira confiança, e sua capacidade de enfrentar desafios com firmeza me torna admirável e única.
+            </p>
+        </section>
+
+        <section id="sobre" class="about-section">
+            <div class="container">
+                <h2>Sobre mim</h2>
+                <p>Sou uma pessoa dedicada, responsável e determinada, que busca sempre crescer e conquistar seus objetivos. Valorizo minha família, minha fé e as pessoas que amo. Tenho muitos sonhos, sou carinhosa, resiliente e procuro aprender e evoluir a cada dia, enfrentando os desafios com coragem e esperança.<br>
+                </p>
+            </div>
+        </section>
+
+        <section id="projetos" class="projects-section">
+            <h2>Meus projetos</h2>
+            <div class="projects-grid">
+                <!-- projeto 1-->
+                <div class="project-card">
+                    <img src="https://wallpapers.com/images/hd/minecraft-pictures-hecufpmiadbualz4.jpg" alt="Capa do projeto 1">
+                    <h3>minecraft</h3>
+                    <p>
+                        Imagine entrar em um mundo onde tudo o que você vê pode ser transformado pelas suas próprias mãos. Em Minecraft, uma simples colina pode virar um castelo, uma cidade futurista ou uma base secreta. A sensação de criar algo do zero e ver suas ideias ganharem forma é o que torna cada partida única.
+                    </p>
+                    <a href="https://www.minecraft.net/pt-br" target="_blank">
+                        <button>Ver projeto</button>
+                    </a>
+                </div>
+                <!-- projeto 2-->
+                <div class="project-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/48/Roblox_Logo_2021.png
+                " alt="Capa do projeto 2">
+                    <h3>roblox</h3>
+                    <p>
+                        Imagine ter milhares de jogos diferentes em um único lugar. Em Roblox, você pode competir, explorar, construir, enfrentar desafios e conhecer pessoas do mundo inteiro sem precisar trocar de jogo. Sempre há algo novo para descobrir, o que torna a experiência divertida e surpreendente.
+                    </p>
+                    <a href="https://www.roblox.com/" target="_blank">
+                        <button>Ver projeto</button>
+                    </a>
+                </div>
+
+                
+            </div>
+        </section>
+
+        <section id="contato" class="contact-section">
+            <h2>Contato</h2>
+            <form id="contact-form">
+                <!-- nome -->
+                 <div class="form-group">
+                    <label for="name">Nome:</label>
+                    <input type="text" id="name" placeholder="Seu nome" required>
+                 </div>
+                 <!-- mensagem -->
+                 <div class="form-group">
+                    <label for="">Mensagem:</label>
+                    <textarea name="" id="message" placeholder="Sua mensagem"></textarea>
+                 </div>
+                 <button type="submit" class="whatsapp">Enviar para o WhatsApp</button>
+            </form>
+        </section>
+    </main>
+    
+    <script>
+
+    </script>
+
+</body>  <!-- lógica do formulário  -->
+<script>
+    const form = document.getElementById('contact-form');
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById('name').value;
+        const message = document.getElementById('message').value;
+        const phoneNumber = "5511993324823";
+
+        const text = `Olá, meu nome é ${name}.\n${message}`;
+        const encodedText = encodeURIComponent(text);
+        const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedText}`;
+
+        window.open(whatsappUrl, '_blank');
+    });
+
+</script>
+</html>
